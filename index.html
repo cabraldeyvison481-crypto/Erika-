@@ -1,0 +1,703 @@
+<!DOCTYPE html><!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Você, Meu Amor 💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 90%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            margin: 20px;
+        }
+
+        h1 {
+            color: #e83e8c;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .heart {
+            color: #ff4d4d;
+            font-size: 3em;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            margin: 20px 0;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.2); }
+            50% { transform: scale(1.1); }
+            70% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .message-box {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            border: 2px solid #e83e8c;
+            position: relative;
+        }
+
+        #mensagemDinamica {
+            font-size: 1.4em;
+            color: #495057;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            min-height: 100px;
+            transition: opacity 0.5s;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px;
+            border: 2px solid transparent;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            border-color: white;
+        }
+
+        .contador {
+            font-size: 1.2em;
+            color: #666;
+            margin: 20px 0;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 77, 77, 0.3);
+            font-size: 20px;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .photo-placeholder {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            height: 150px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2em;
+            transition: all 0.3s;
+        }
+
+        .photo-placeholder:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .data-especial {
+            background: #e83e8c;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .contador-tempo {
+            font-size: 2em;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        .surpresa-btn {
+            background: #ff4d4d;
+            font-size: 1.5em;
+            padding: 20px 40px;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8em; }
+            .message-box { padding: 15px; }
+            #mensagemDinamica { font-size: 1.1em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <div class="container">
+        <h1>💕 Para o Amor da Minha Vida 💕</h1>
+        
+        <div class="heart">❤️</div>
+        
+        <div class="message-box">
+            <div id="mensagemDinamica">
+                Clique no botão abaixo para ver uma mensagem especial! ✨
+            </div>
+            
+            <button onclick="novaMensagem()">💌 Nova Mensagem Romântica 💌</button>
+        </div>
+        
+        <div class="contador">
+            Mensagens especiais: <span id="contadorMensagens">0</span>
+        </div>
+        
+        <button onclick="criarChuvaDeCoracoes()">🌧️ Ativar Chuva de Corações 🌧️</button>
+        
+        <div class="gallery">
+            <div class="photo-placeholder">📸 1</div>
+            <div class="photo-placeholder">📸 2</div>
+            <div class="photo-placeholder">📸 3</div>
+            <div class="photo-placeholder">📸 4</div>
+        </div>
+        
+        <div class="data-especial">
+            <h3>💝 Tempo desde que te conheci:</h3>
+            <div class="contador-tempo" id="contadorTempo"></div>
+        </div>
+        
+        <button class="surpresa-btn" onclick="surpresaEspecial()">
+            🎁 Clique para uma Surpresa Especial 🎁
+        </button>
+        
+        <div style="margin-top: 30px; font-style: italic; color: #666;">
+            <p>Feito com todo amor do mundo pra você 🌹</p>
+            <p>De: [Seu nome] | Para: [Nome da sua namorada]</p>
+        </div>
+    </div>
+
+    <script>
+        // Lista de mensagens românticas
+        const mensagens = [
+            "Cada segundo ao seu lado é um presente que o universo me deu. 🌟",
+            "Seu sorriso é a coisa mais linda que meus olhos já viram. ✨",
+            "Você é a razão pela qual eu acordo feliz todos os dias. ☀️",
+            "Nosso amor é minha história favorita. E você é o melhor capítulo. 📖",
+            "Se eu pudesse, juntaria todas as estrelas do céu pra escrever seu nome. ⭐",
+            "Você é mais do que eu sonhei, é realidade superando qualquer fantasia. 💫",
+            "Te amar é fácil, difícil é ficar um minuto sem pensar em você. 💭",
+            "Você é a música mais bonita que meus ouvidos já escutaram. 🎵",
+            "Nosso amor é único, especial e infinito. ♾️",
+            "Com você, o comum se torna extraordinário. 🌈",
+            "Seu abraço é meu lugar favorito no mundo. 🏠",
+            "Você é a resposta para todas as minhas orações. 🙏",
+            "Te amo mais que tudo, mais que ontem e menos que amanhã. 📈",
+            "Você é meu sonho realizado, meu presente e meu futuro. 💝"
+        ];
+
+        let contador = 0;
+
+        // Função para mostrar nova mensagem
+        function novaMensagem() {
+            const mensagemElement = document.getElementById('mensagemDinamica');
+            const mensagemAleatoria = mensagens[Math.floor(Math.random() * mensagens.length)];
+            
+            // Efeito de fade
+            mensagemElement.style.opacity = '0';
+            
+            setTimeout(() => {
+                mensagemElement.textContent = mensagemAleatoria;
+                mensagemElement.style.opacity = '1';
+            }, 300);
+            
+            contador++;
+            document.getElementById('contadorMensagens').textContent = contador;
+            
+            // Criar corações pequenos
+            criarCoracoesPequenos(3);
+        }
+
+        // Função para criar corações flutuantes
+        function criarChuvaDeCoracoes() {
+            for(let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    criarCoracaoFlutuante();
+                }, i * 100);
+            }
+        }
+
+        function criarCoracaoFlutuante() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = (Math.random() * 30 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.getElementById('floatingHearts').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        function criarCoracoesPequenos(quantidade) {
+            for(let i = 0; i < quantidade; i++) {
+                setTimeout(() => {
+                    criarCoracaoFlutuante();
+                }, i * 200);
+            }
+        }
+
+        // Função surpresa especial
+        function surpresaEspecial() {
+            alert('💖 EU TE AMO MUITO! 💖');
+            
+            // Chuva intensa de corações
+            for(let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    criarCoracaoFlutuante();
+                }, i * 50);
+            }
+            
+            // Mudar cor de fundo temporariamente
+            document.querySelector('.container').style.background = 'rgba(255, 230, 240, 0.95)';
+            setTimeout(() => {
+                document.querySelector('.container').style.background = 'rgba(255, 255, 255, 0.95)';
+            }, 1000);
+            
+            novaMensagem(); // Mostrar uma mensagem especial
+        }
+
+        // Contador de tempo
+        function atualizarContador() {
+            // Coloque AQUI a data que vocês se conheceram
+            const dataInicio = new Date('2024-01-01'); // Mude para sua data especial!
+            const dataAtual = new Date();
+            
+            const diferenca = dataAtual - dataInicio;
+            const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((diferenca % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((diferenca % (1000 * 60 * 60)) / (1000 * 60));
+            
+            document.getElementById('contadorTempo').innerHTML = 
+                `${dias} dias, ${horas} horas e ${minutos} minutos`;
+        }
+
+        // Criar corações automáticos a cada 30 segundos
+        setInterval(() => {
+            criarCoracoesPequenos(5);
+        }, 30000);
+
+        // Criar alguns corações quando a página carrega
+        window.onload = function() {
+            criarCoracoesPequenos(10);
+            atualizarContador();
+            setInterval(atualizarContador, 60000); // Atualizar contador a cada minuto
+        };
+    </script>
+</body>
+</html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Você, Meu Amor 💖</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow-x: hidden;
+        }
+
+        .container {
+            max-width: 800px;
+            width: 90%;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            padding: 40px 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            text-align: center;
+            position: relative;
+            z-index: 1;
+            margin: 20px;
+        }
+
+        h1 {
+            color: #e83e8c;
+            font-size: 2.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+
+        .heart {
+            color: #ff4d4d;
+            font-size: 3em;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            margin: 20px 0;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            30% { transform: scale(1.2); }
+            50% { transform: scale(1.1); }
+            70% { transform: scale(1.2); }
+            100% { transform: scale(1); }
+        }
+
+        .message-box {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 20px 0;
+            border: 2px solid #e83e8c;
+            position: relative;
+        }
+
+        #mensagemDinamica {
+            font-size: 1.4em;
+            color: #495057;
+            line-height: 1.6;
+            margin-bottom: 20px;
+            min-height: 100px;
+            transition: opacity 0.5s;
+        }
+
+        button {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 15px 30px;
+            font-size: 1.2em;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin: 10px;
+            border: 2px solid transparent;
+        }
+
+        button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+            border-color: white;
+        }
+
+        .contador {
+            font-size: 1.2em;
+            color: #666;
+            margin: 20px 0;
+        }
+
+        .floating-hearts {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .floating-heart {
+            position: absolute;
+            color: rgba(255, 77, 77, 0.3);
+            font-size: 20px;
+            animation: float 6s linear infinite;
+        }
+
+        @keyframes float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(720deg);
+                opacity: 0;
+            }
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin: 30px 0;
+        }
+
+        .photo-placeholder {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            height: 150px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 2em;
+            transition: all 0.3s;
+        }
+
+        .photo-placeholder:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+        }
+
+        .data-especial {
+            background: #e83e8c;
+            color: white;
+            padding: 20px;
+            border-radius: 10px;
+            margin: 20px 0;
+        }
+
+        .contador-tempo {
+            font-size: 2em;
+            font-weight: bold;
+            color: #ffd700;
+        }
+
+        .surpresa-btn {
+            background: #ff4d4d;
+            font-size: 1.5em;
+            padding: 20px 40px;
+        }
+
+        @media (max-width: 600px) {
+            h1 { font-size: 1.8em; }
+            .message-box { padding: 15px; }
+            #mensagemDinamica { font-size: 1.1em; }
+        }
+    </style>
+</head>
+<body>
+    <div class="floating-hearts" id="floatingHearts"></div>
+    
+    <div class="container">
+        <h1>💕 Para o Amor da Minha Vida 💕</h1>
+        
+        <div class="heart">❤️</div>
+        
+        <div class="message-box">
+            <div id="mensagemDinamica">
+                Clique no botão abaixo para ver uma mensagem especial! ✨
+            </div>
+            
+            <button onclick="novaMensagem()">💌 Nova Mensagem Romântica 💌</button>
+        </div>
+        
+        <div class="contador">
+            Mensagens especiais: <span id="contadorMensagens">0</span>
+        </div>
+        
+        <button onclick="criarChuvaDeCoracoes()">🌧️ Ativar Chuva de Corações 🌧️</button>
+        
+        <div class="gallery">
+            <div class="photo-placeholder">📸 1</div>
+            <div class="photo-placeholder">📸 2</div>
+            <div class="photo-placeholder">📸 3</div>
+            <div class="photo-placeholder">📸 4</div>
+        </div>
+        
+        <div class="data-especial">
+            <h3>💝 Tempo desde que te conheci:</h3>
+            <div class="contador-tempo" id="contadorTempo"></div>
+        </div>
+        
+        <button class="surpresa-btn" onclick="surpresaEspecial()">
+            🎁 Clique para uma Surpresa Especial 🎁
+        </button>
+        
+        <div style="margin-top: 30px; font-style: italic; color: #666;">
+            <p>Feito com todo amor do mundo pra você 🌹</p>
+            <p>De: [Seu nome] | Para: [Nome da sua namorada]</p>
+        </div>
+    </div>
+
+    <script>
+        // Lista de mensagens românticas
+        const mensagens = [
+            "Cada segundo ao seu lado é um presente que o universo me deu. 🌟",
+            "Seu sorriso é a coisa mais linda que meus olhos já viram. ✨",
+            "Você é a razão pela qual eu acordo feliz todos os dias. ☀️",
+            "Nosso amor é minha história favorita. E você é o melhor capítulo. 📖",
+            "Se eu pudesse, juntaria todas as estrelas do céu pra escrever seu nome. ⭐",
+            "Você é mais do que eu sonhei, é realidade superando qualquer fantasia. 💫",
+            "Te amar é fácil, difícil é ficar um minuto sem pensar em você. 💭",
+            "Você é a música mais bonita que meus ouvidos já escutaram. 🎵",
+            "Nosso amor é único, especial e infinito. ♾️",
+            "Com você, o comum se torna extraordinário. 🌈",
+            "Seu abraço é meu lugar favorito no mundo. 🏠",
+            "Você é a resposta para todas as minhas orações. 🙏",
+            "Te amo mais que tudo, mais que ontem e menos que amanhã. 📈",
+            "Você é meu sonho realizado, meu presente e meu futuro. 💝"
+        ];
+
+        let contador = 0;
+
+        // Função para mostrar nova mensagem
+        function novaMensagem() {
+            const mensagemElement = document.getElementById('mensagemDinamica');
+            const mensagemAleatoria = mensagens[Math.floor(Math.random() * mensagens.length)];
+            
+            // Efeito de fade
+            mensagemElement.style.opacity = '0';
+            
+            setTimeout(() => {
+                mensagemElement.textContent = mensagemAleatoria;
+                mensagemElement.style.opacity = '1';
+            }, 300);
+            
+            contador++;
+            document.getElementById('contadorMensagens').textContent = contador;
+            
+            // Criar corações pequenos
+            criarCoracoesPequenos(3);
+        }
+
+        // Função para criar corações flutuantes
+        function criarChuvaDeCoracoes() {
+            for(let i = 0; i < 20; i++) {
+                setTimeout(() => {
+                    criarCoracaoFlutuante();
+                }, i * 100);
+            }
+        }
+
+        function criarCoracaoFlutuante() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.fontSize = (Math.random() * 30 + 10) + 'px';
+            heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+            document.getElementById('floatingHearts').appendChild(heart);
+            
+            setTimeout(() => {
+                heart.remove();
+            }, 6000);
+        }
+
+        function criarCoracoesPequenos(quantidade) {
+            for(let i = 0; i < quantidade; i++) {
+                setTimeout(() => {
+                    criarCoracaoFlutuante();
+                }, i * 200);
+            }
+        }
+
+        // Função surpresa especial
+        function surpresaEspecial() {
+            alert('💖 EU TE AMO MUITO! 💖');
+            
+            // Chuva intensa de corações
+            for(let i = 0; i < 50; i++) {
+                setTimeout(() => {
+                    criarCoracaoFlutuante();
+                }, i * 50);
+            }
+            
+            // Mudar cor de fundo temporariamente
+            document.querySelector('.container').style.background = 'rgba(255, 230, 240, 0.95)';
+            setTimeout(() => {
+                document.querySelector('.container').style.background = 'rgba(255, 255, 255, 0.95)';
+            }, 1000);
+            
+            novaMensagem(); // Mostrar uma mensagem especial
+        }
+
+        // Contador de tempo
+        function atualizarContador() {
+            // Coloque AQUI a data que vocês se conheceram
+            const dataInicio = new Date('2024-01-01'); // Mude para sua data especial!
+            const dataAtual = new Date();
+            
+            const diferenca = dataAtual - dataInicio;
+            const dias = Math.floor(diferenca / (1000 * 60 * 60 * 24));
+            const horas = Math.floor((diferenca % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutos = Math.floor((diferenca % (1000 * 60 * 60)) / (1000 * 60));
+            
+            document.getElementById('contadorTempo').innerHTML = 
+                `${dias} dias, ${horas} horas e ${minutos} minutos`;
+        }
+
+        // Criar corações automáticos a cada 30 segundos
+        setInterval(() => {
+            criarCoracoesPequenos(5);
+        }, 30000);
+
+        // Criar alguns corações quando a página carrega
+        window.onload = function() {
+            criarCoracoesPequenos(10);
+            atualizarContador();
+            setInterval(atualizarContador, 60000); // Atualizar contador a cada minuto
+        };
+    </script>
+</body>
+</html>
